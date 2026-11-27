@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#62527f">
+<title>Descubre tu elemento interior | Gabriela Ocanto</title>
+<style>
+:root{
+  --ink:#303044;--muted:#6f7185;--paper:#f8f6fc;--cream:#eee9f8;
+  --green:#62527f;--gold:#bda9df;--line:#e3ddef;--white:#fffefe;
+  --wood:#64865d;--fire:#bd6650;--earth:#b58a4b;--metal:#82939b;--water:#54768d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+button{font:inherit}
+.shell{width:min(900px,calc(100% - 32px));margin:32px auto 56px}
+.hero{background:linear-gradient(135deg,#71639a 0%,#68bfc0 100%);color:#fffefa;border-radius:24px;padding:clamp(25px,5vw,48px);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff22;border-radius:50%;right:-70px;top:-95px;box-shadow:0 0 0 28px #ffffff09,0 0 0 58px #ffffff07}
+.brand-lockup{display:flex;align-items:center;gap:15px;margin-bottom:18px;position:relative;z-index:1}
+.brand-logo{width:86px;height:86px;object-fit:contain;border-radius:50%;background:#fff;padding:3px}
+.brand-lockup .eyebrow{max-width:220px;line-height:1.5}
+.eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#f3ebff;font-weight:700}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.15}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);margin:12px 0;color:#fff}
+.hero p{max-width:620px;color:#f4f5f0;margin:12px 0 22px}
+.element-icons{display:flex;gap:10px;flex-wrap:wrap}
+.element-chip{border:1px solid #ffffff45;border-radius:12px;padding:9px 13px;min-width:86px;text-align:center;font-size:.85rem;background:#ffffff12}
+.element-chip b{display:block;font-size:1.35rem;margin-bottom:2px}
+.element-chip span{display:block;font-size:.72rem;opacity:.9}
+.intro{padding:24px 4px 14px}
+.intro h2{font-size:1.8rem;margin:0 0 8px}
+.muted{color:var(--muted)}
+.progress-wrap{margin:16px 0 22px}
+.progress-meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.progress{height:8px;background:#e4e1d8;border-radius:30px;overflow:hidden}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b87ca,#54c6c2);transition:width .2s}
+.element-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 4px 18px #28382f08}
+.element-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.element-symbol{font-size:1.8rem}
+.element-head h3{font-size:1.35rem;margin:0}
+.element-head small{display:block;color:var(--muted);font-size:.85rem}
+.count{margin-left:auto;background:#f0eee8;border-radius:30px;padding:5px 10px;font-size:.8rem;color:#555}
+.rule{height:3px;border-radius:3px;margin:0 0 12px}
+.question{display:flex;align-items:flex-start;gap:11px;padding:11px 2px;border-bottom:1px solid #eeece6;cursor:pointer;font-size:.96rem}
+.question:last-child{border-bottom:0}
+.question input{accent-color:var(--green);width:18px;height:18px;flex:0 0 auto;margin:3px 0 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.btn{border:0;border-radius:12px;padding:13px 19px;font-weight:700;cursor:pointer;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(110deg,#75659d,#4dbdbb);color:white;flex:1}
+.secondary{background:transparent;border:1px solid #aaa99f;color:var(--ink)}
+.result{display:none;margin-top:30px;border-top:1px solid var(--line);padding-top:28px}
+.result.show{display:block}
+.result h2{font-size:2rem;margin:0 0 8px}
+.result-hero{background:linear-gradient(135deg,#71639a,#58bfc0);color:white;border-radius:20px;padding:26px;text-align:center;margin:18px 0}
+.result-hero .big{font-size:3rem}
+.result-hero .label{font-size:.74rem;letter-spacing:.14em;color:#f3ebff;font-weight:bold;text-transform:uppercase}
+.result-hero h3{font-size:2.05rem;margin:6px 0;color:white}
+.result-hero .arch-badge{display:inline-block;background:#ffffff24;border:1px solid #ffffff45;border-radius:999px;padding:5px 16px;font-size:.95rem;font-weight:700;margin:4px 0 8px;color:#fff}
+.result-hero p{margin:0;color:#f4f5f0}
+.profile{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;margin:14px 0}
+.profile h3{font-size:1.45rem;margin:0 0 10px}
+.profile h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin:18px 0 6px}
+.profile p{margin:0}
+.profile ul{margin:4px 0 0;padding-left:20px}
+.profile li{margin:4px 0}
+.secondary-box,.note{background:var(--cream);border-radius:15px;padding:18px;margin:16px 0}
+.score-row{display:grid;grid-template-columns:165px 1fr 55px;align-items:center;gap:10px;margin:12px 0;font-size:.88rem}
+.bar{height:9px;background:#e7e4dc;border-radius:20px;overflow:hidden}
+.bar span{height:100%;display:block;border-radius:20px}
+.score-num{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.print-status{font-size:.84rem;color:var(--muted);margin-top:8px;display:none}
+.print-status.show{display:block}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:28px 0 0;letter-spacing:.08em}
+@media(max-width:560px){
+  .shell{width:min(100% - 20px,900px);margin:10px auto 35px}
+  .hero{border-radius:18px}
+  .element-card{padding:15px}
+  .score-row{grid-template-columns:125px 1fr 44px;gap:7px}
+  .actions .btn{width:100%}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:white!important;color:#222!important;font-size:10.5pt}
+  .shell{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+  .hero{padding:18px 22px!important;border-radius:14px!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .hero:after,.element-icons,.actions,#quiz,.intro,.progress-wrap,.print-status{display:none!important}
+  .result{display:block!important;border-top:0!important;padding-top:10px!important;margin-top:10px!important}
+  .result-hero{padding:18px!important;border-radius:14px!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .profile,.secondary-box,.note{break-inside:avoid;page-break-inside:avoid;border:1px solid #d8d2e6!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .bar,.bar span{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  footer{padding-top:14px!important}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div class="brand-lockup">
+      <!-- Pega aquí tu etiqueta <img class="brand-logo" src="data:image/png;base64,..." alt="Logotipo de Gabriela Ocanto"> -->
+      <div class="eyebrow">TERAPEUTA BIOENERGÉTICO</div>
+    </div>
+    <h1>Descubre tu elemento interior</h1>
+    <p>Un recorrido de autoconocimiento inspirado en los cinco elementos de la Medicina China. Reconoce las tendencias y el arquetipo que predominan en tu manera de sentir, pensar y actuar.</p>
+    <div class="element-icons">
+      <div class="element-chip"><b>🌿</b>Madera<span>El Pionero</span></div>
+      <div class="element-chip"><b>🔥</b>Fuego<span>El Mago</span></div>
+      <div class="element-chip"><b>🌾</b>Tierra<span>El Pacifista</span></div>
+      <div class="element-chip"><b>⚙️</b>Metal<span>El Alquimista</span></div>
+      <div class="element-chip"><b>💧</b>Agua<span>El Filósofo</span></div>
+    </div>
+  </header>
+
+  <section class="intro">
+    <h2>¿Qué arquetipo te representa?</h2>
+    <p class="muted">Lee cada afirmación y marca las que realmente te describen. Responde según tu manera habitual de ser, reconociendo con honestidad tu naturaleza presente. Puedes seleccionar varias afirmaciones por elemento.</p>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-meta"><span>Progreso del test</span><strong id="progressText">0 de 62</strong></div>
+    <div class="progress"><span id="progressBar"></span></div>
+  </div>
+
+  <section id="quiz"></section>
+  <div class="actions" id="quizActions">
+    <button type="button" class="btn primary" id="showResult" disabled>Descubrir mi resultado</button>
+    <button type="button" class="btn secondary" id="reset">Reiniciar test</button>
+  </div>
+
+  <section class="result" id="result" aria-live="polite">
+    <h2>Tu mapa de elementos y arquetipo</h2>
+    <p class="muted" id="resultIntro">Resultado basado en las afirmaciones que has seleccionado.</p>
+    <div id="resultContent"></div>
+    <div class="actions">
+      <button type="button" class="btn primary" id="print">Imprimir / Guardar como PDF</button>
+      <button type="button" class="btn secondary" id="copy">Copiar resultados</button>
+      <button type="button" class="btn secondary" id="edit">Volver a mis respuestas</button>
+    </div>
+    <p class="print-status" id="printStatus">Si abriste este test desde una vista previa interna, ábrelo directamente en tu navegador (Chrome, Edge o Safari) y elige «Guardar como PDF» en el destino de impresión.</p>
+  </section>
+  <footer>GABRIELA OCANTO · TERAPEUTA BIOENERGÉTICO</footer>
+</main>
+
+<script>
+const elements = [
+ {id:"madera",name:"Madera",archetype:"El Pionero",symbol:"🌿",color:"#64865d",questions:[
+ "Me siento confiado y actúo asertivamente.","Disfruto siendo competitivo y ambicioso.","Me siento poderoso e invulnerable.","Disfruto mis habilidades y logros con otros.","Me gusta ser el primero, el mejor y destacar.","Me siento cómodo con tareas difíciles o emergencias que requieren rapidez mental.","Siento que tengo razón aunque otros estén en desacuerdo.","Puedo ser directo o provocador aunque cause molestias.","Disfruto del reconocimiento público.","Me siento a gusto dirigiendo a otros.","Me gusta luchar contra corriente.","Estoy dispuesto a discutir o rechazar comentarios sobre mí."]},
+ {id:"fuego",name:"Fuego",archetype:"El Mago",symbol:"🔥",color:"#bd6650",questions:[
+ "Soy una persona animada y entusiasta.","Disfruto del placer de mis sentidos.","Fácilmente percibo cómo se sienten o piensan los demás.","Disfruto del contacto físico y la intimidad emocional.","Comparto abiertamente mis sentimientos y deseos.","Vivo el presente sin preocuparme demasiado por el futuro o el pasado.","Veo el lado humorístico de la vida.","Disfruto obteniendo lo que quiero y necesito.","Puedo ser tierno, íntimo y vulnerable con otros.","Soy optimista y esperanzado.","No me avergüenza demostrar entusiasmo y emoción.","Disfruto siendo atractivo y magnético."]},
+ {id:"tierra",name:"Tierra",archetype:"El Pacifista",symbol:"🌾",color:"#b58a4b",questions:[
+ "Soy una persona que nutre y brinda apoyo.","Pongo las necesidades de otros delante de las mías.","Disfruto compartiendo con amigos y familia.","Cuido de otros y trato de satisfacer sus necesidades.","Disfruto cuando me piden ayuda y seguridad.","Me importa ser el sostén de mi red familiar y social.","Disfruto resolviendo disputas buscando acuerdos para todos.","Creo ambientes relajados y confortables donde todos se sienten bien.","Soy leal y accesible con las personas importantes de mi vida.","Puedo ser diplomático y sutil.","Simpatizo con las circunstancias de otras personas.","Me siento cómodo y sociable con personas que no conozco bien."]},
+ {id:"metal",name:"Metal",archetype:"El Alquimista",symbol:"⚙️",color:"#82939b",questions:[
+ "Mantengo un estilo de vida personal ordenado y limpio.","Disfruto de una vida social donde reine la buena convivencia sin demandas.","Me gusta tener el control de mi entorno y de cómo realizo las cosas.","Estoy comprometido con mis principios y patrones de conducta.","Me siento seguro cuando reina la honestidad.","Disfruto las tareas que requieren soluciones sistemáticas, lógicas y analíticas.","Me esfuerzo por ser impecable e irreprochable.","Sé mantener el control y no involucrarme demasiado en asuntos ajenos.","Prefiero observaciones objetivas a apreciaciones personales o intuitivas.","Acepto la autoridad de quienes considero más competentes.","Disfruto resolviendo acertijos y misterios.","Para mí los principios son más importantes que el placer y la plenitud personal.","Me contengo antes de expresar mis sentimientos u opiniones.","Disfruto de la templanza y la moderación."]},
+ {id:"agua",name:"Agua",archetype:"El Filósofo",symbol:"💧",color:"#54768d",questions:[
+ "Soy una persona cauta y sensible.","Disfruto de periodos de soledad e introspección.","Me gusta estimular mi imaginación y creatividad.","Guardo mis pensamientos y sentimientos para mí.","Me gusta permanecer anónimo, especialmente en eventos sociales.","Otras personas pueden considerarme raro o excéntrico.","Me atrae lo intelectual.","Tengo pocos amigos, pero buenos; las actividades sociales no me atraen demasiado.","Cuido lo que revelo a los demás.","Defiendo firmemente la verdad tal como la entiendo.","Me gusta la objetividad desapasionada.","Soy autosuficiente dentro o fuera de una relación.","Disfruto de los proyectos en solitario.","Creo que mi vida forma parte de un esquema más amplio."]}
+];
+
+const profiles = {
+ madera:{
+  tone:"Aventura, iniciativa y movimiento",
+  description:"Guiado por la aventura y el contacto con lo natural, eres adaptativo, activo e independiente. Te deslumbra lo nuevo y sientes curiosidad por probar, innovar, reformar y revolucionar caminos.",
+  clues:[
+   "Buscas desafíos y empujas hasta el límite.",
+   "Disfrutas y haces las cosas mejor cuando encuentras placer en lo que haces.",
+   "Amas la acción, el movimiento y la aventura.",
+   "Te gusta ser el primero, el mejor y el único."
+  ],
+  challenges:[
+   "Intolerancia e impaciencia.",
+   "Emociones fuga.",
+   "Dolor de cabeza, espasmos musculares, presión alta, inflamaciones nerviosas y dolores en general.",
+   "Atracción por estimulantes y sedativos."
+  ],
+  balance:"Moderar la intensidad y cultivar la flexibilidad para ser capaz de retirarte y descansar, tanto como de avanzar y desarrollarte."
+ },
+ fuego:{
+  tone:"Carisma, expresión y propósito",
+  description:"Mezclas lo mundano con lo extraordinario, fundiendo aspiraciones humanas con un propósito elevado. Eres encantador y persuasivo, y utilizas tu magnetismo personal y tu don de expresión para unir a las personas en un mismo sentir.",
+  clues:[
+   "Te gusta la excitación y te deleitas en la intimidad.",
+   "Eres intuitivo, apasionado y empático.",
+   "Crees en el poder del carisma y en el deseo.",
+   "Amas las sensaciones, el teatro y los sentimientos."
+  ],
+  challenges:[
+   "Ansiedad, agitación y temblores.",
+   "Percepciones y sensaciones inusuales.",
+   "Nervios e insomnio.",
+   "Palpitaciones, transpiración, hipoglucemia e histeria."
+  ],
+  balance:"Atemperar tu química y contener tu fervor, conservando y compartiendo tus recursos de manera consciente para emerger en equilibrio."
+ },
+ tierra:{
+  tone:"Serenidad, estabilidad y armonía",
+  description:"Valoras la serenidad y la estabilidad, medias en los conflictos enfocándote en lo que se comparte y transformas el desacuerdo en armonía. Como un camaleón, sabes enaltecer los atributos de quienes te rodean, brindándoles comodidad y confianza.",
+  clues:[
+   "Quieres sentirte incluido y necesitado.",
+   "Buscas ser un pilar fundamental para tus seres queridos y tu entorno.",
+   "Persigues la armonía y la unión.",
+   "Valoras la lealtad, la seguridad y la previsibilidad."
+  ],
+  challenges:[
+   "Preocupación, obsesión y duda.",
+   "Tendencia a ser sobreprotector y abarcador.",
+   "Inercia o estancamiento.",
+   "Letargo, indigestión, apetito irregular, retención de líquidos y flacidez muscular."
+  ],
+  balance:"Equilibrar tu devoción hacia las relaciones con espacios de soledad y expresión propia, desarrollando conexión contigo mismo y construyendo también en comunidad."
+ },
+ metal:{
+  tone:"Refinamiento, estructura y virtud",
+  description:"Buscas la perfección de las formas y las funciones, destilando lo bueno y puro de aquello que resulta impuro o primitivo. Conservas patrones y medidas, siendo fuente de estética, valores morales, virtud, principios y belleza.",
+  clues:[
+   "Te gusta la definición, la estructura y la belleza.",
+   "Respetas la virtud, la discreción y la autoridad.",
+   "Buscas vivir de acuerdo con la razón y los principios.",
+   "Reverencias la belleza, las ceremonias y el refinamiento."
+  ],
+  challenges:[
+   "Actitud indiferente, formal, distante o inhibida.",
+   "Tendencia autocrática y estricta.",
+   "Dolores articulares y musculares, cabello y piel seca, respiración entrecortada, sensibilidad a los cambios de clima y circulación lenta.",
+   "Autorrepresión y desencanto."
+  ],
+  balance:"Compensar tu racionalidad, autocontrol y meticulosidad con dosis de espontaneidad, pasión y participación social."
+ },
+ agua:{
+  tone:"Profundidad, sabiduría e introspección",
+  description:"Brindas luz a lo que permanece escondido, descubriendo nuevos conocimientos, despejando misterios y disipando la ignorancia. Desenvuelves viejas nociones y creencias en tu esfuerzo por comprender la naturaleza de la realidad, con mirada visionaria y crítica.",
+  clues:[
+   "Eres articulado, inteligente, autosuficiente e introspectivo.",
+   "Posees una mirada penetrante y crítica.",
+   "Buscas conocimiento y comprensión profunda.",
+   "Disfrutas permanecer reservado, enigmático y discreto."
+  ],
+  challenges:[
+   "Distancia emocional y poca expresividad afectiva.",
+   "Aislamiento y soledad.",
+   "Falta de tacto, suspicacia y dificultad para perdonar.",
+   "Obstrucción arterial, sensibilidad dental, dolores de espalda y disminución de la libido."
+  ],
+  balance:"Suavizar la tendencia al exceso de pensamiento y a la franqueza brusca, cultivando la apertura, la sutileza, la sensibilidad y el contacto humano."
+ }
+};
+
+const quiz = document.getElementById("quiz");
+const selected = new Set();
+const result = document.getElementById("result");
+const resultContent = document.getElementById("resultContent");
+
+function renderQuiz(){
+ quiz.innerHTML = elements.map(e => `
+ <article class="element-card">
+  <div class="element-head">
+   <span class="element-symbol">${e.symbol}</span>
+   <div><h3>${e.name}</h3><small>${e.archetype}</small></div>
+   <span class="count" id="count-${e.id}">0/${e.questions.length}</span>
+  </div>
+  <div class="rule" style="background:${e.color}"></div>
+  ${e.questions.map((q,i)=>{const id=`${e.id}-${i}`;return `<label class="question"><input type="checkbox" data-id="${id}" ${selected.has(id)?"checked":""}><span>${q}</span></label>`}).join("")}
+ </article>`).join("");
+ quiz.querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>{
+  input.checked?selected.add(input.dataset.id):selected.delete(input.dataset.id);
+  updateProgress();
+ }));
+ updateProgress();
+}
+
+function getScores(){
+ return elements.map(e=>({...e,score:e.questions.filter((q,i)=>selected.has(`${e.id}-${i}`)).length}))
+ .sort((a,b)=>b.score-a.score);
+}
+
+function updateProgress(){
+ const total=selected.size;
+ document.getElementById("progressText").textContent=`${total} de 62`;
+ document.getElementById("progressBar").style.width=`${total/62*100}%`;
+ document.getElementById("showResult").disabled=total===0;
+ elements.forEach(e=>{
+  const n=e.questions.filter((q,i)=>selected.has(`${e.id}-${i}`)).length;
+  const el=document.getElementById(`count-${e.id}`);
+  if(el)el.textContent=`${n}/${e.questions.length}`;
+ });
+}
+
+function profileHTML(e){
+ const p=profiles[e.id];
+ return `<article class="profile">
+  <h3>${e.symbol} ${e.name} · ${e.archetype}</h3>
+  <p>${p.description}</p>
+  <h4>Claves de reconocimiento de este arquetipo</h4>
+  <ul>${p.clues.map(item=>`<li>${item}</li>`).join("")}</ul>
+  <h4>Señales a observar en caso de desequilibrio</h4>
+  <ul>${p.challenges.map(item=>`<li>${item}</li>`).join("")}</ul>
+  <h4>Consejo de armonización</h4>
+  <p>${p.balance}</p>
+ </article>`;
+}
+
+function showResults(){
+ const scores=getScores();
+ const max=scores[0].score;
+ const leaders=scores.filter(e=>e.score===max);
+ const secondary=scores.find(e=>e.score<max&&e.score>0);
+ let html="";
+ if(leaders.length>1){
+  const sharedNames=leaders.map(e=>`${e.name} (${e.archetype})`).join(" y ");
+  html+=`<div class="result-hero"><div class="big">${leaders.map(e=>e.symbol).join(" ")}</div><div class="label">TU RESULTADO PREDOMINANTE · ARQUETIPOS COMPARTIDOS</div><h3>${sharedNames}</h3><p>Existe un empate en tu puntaje más alto: tu energía integra las cualidades de ambos arquetipos.</p></div>`;
+ }else{
+  const e=leaders[0],p=profiles[e.id];
+  html+=`<div class="result-hero"><div class="big">${e.symbol}</div><div class="label">TU ELEMENTO Y ARQUETIPO PREDOMINANTE</div><h3>${e.name}</h3><div class="arch-badge">${e.archetype}</div><p>${p.tone}</p></div>`;
+ }
+ leaders.forEach(e=>html+=profileHTML(e));
+ if(secondary){
+  html+=`<div class="secondary-box"><strong>Tu elemento y arquetipo complementario</strong><h3 style="margin:8px 0">${secondary.symbol} ${secondary.name} · ${secondary.archetype}</h3><p>${profiles[secondary.id].description}</p><p class="muted" style="font-size:.85rem;margin-top:8px">${secondary.score} afirmaciones seleccionadas</p></div>`;
+ }
+ html+=`<h3 style="font-family:Georgia,serif;font-weight:500">Distribución de tus respuestas</h3>`;
+ scores.forEach(e=>{
+  html+=`<div class="score-row"><span>${e.symbol} ${e.name} (${e.archetype.replace("El ","")})</span><div class="bar"><span style="width:${e.score/e.questions.length*100}%;background:${e.color}"></span></div><span class="score-num">${e.score}/${e.questions.length}</span></div>`;
+ });
+ html+=`<div class="note"><strong>Una reflexión para integrar tu resultado</strong><p>Los cinco elementos forman parte de un mismo sistema dinámico. Puedes reconocerte en varios arquetipos y tus tendencias pueden transformarse según la etapa que transitas. Este mapa es una invitación a observarte con consciencia y amabilidad.</p><p class="muted" style="font-size:.82rem;margin-bottom:0">Este test está inspirado en la visión filosófica de los cinco elementos de la Medicina China. Es una herramienta de autoconocimiento que complementa, pero sustituye, una valoración profesional.</p></div>`;
+ resultContent.innerHTML=html;
+ result.classList.add("show");
+ result.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+document.getElementById("showResult").addEventListener("click",showResults);
+document.getElementById("reset").addEventListener("click",()=>{
+ selected.clear();renderQuiz();result.classList.remove("show");resultContent.innerHTML="";
+ document.getElementById("printStatus").classList.remove("show");
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("edit").addEventListener("click",()=>{
+ result.classList.remove("show");document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("print").addEventListener("click",()=>{
+ if(!result.classList.contains("show")){showResults();}
+ document.getElementById("printStatus").classList.add("show");
+ setTimeout(()=>window.print(),120);
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+ const scores=getScores();
+ const top=scores[0];
+ const lines=[
+  "MI MAPA DE ELEMENTOS Y ARQUETIPO",
+  `Predominante: ${top.name} · ${top.archetype}`,
+  "",
+  ...scores.map(e=>`${e.name} · ${e.archetype}: ${e.score}/${e.questions.length}`),
+  "",
+  `Afirmaciones seleccionadas: ${selected.size}/62`,
+  "Gabriela Ocanto · Terapeuta Bioenergético"
+ ];
+ const text=lines.join("\n");
+ try{
+  await navigator.clipboard.writeText(text);
+  document.getElementById("copy").textContent="¡Resultados copiados!";
+  setTimeout(()=>{document.getElementById("copy").textContent="Copiar resultados";},2500);
+ }catch(e){
+  window.prompt("Copia tus resultados:",text);
+ }
+});
+renderQuiz();
+</script>
+</body>
+</html>
